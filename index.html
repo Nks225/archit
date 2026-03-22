@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoFound - Поиск партнёров для стартапа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page">
+  <div class="page__aurora page__aurora--left" aria-hidden="true"></div>
+  <div class="page__aurora page__aurora--right" aria-hidden="true"></div>
+
+  <header class="header" id="mainHeader">
+    <div class="container header__inner">
+      <a class="logo header__logo" href="#top">CoFound</a>
+
+      <button class="header__toggle" id="navToggle" aria-label="Открыть меню" aria-controls="mainNav" aria-expanded="false">
+        <span class="header__toggle-line"></span>
+        <span class="header__toggle-line"></span>
+        <span class="header__toggle-line"></span>
+      </button>
+
+      <nav class="nav header__nav" id="mainNav">
+        <a class="nav__link" href="#catalog">Каталог</a>
+        <a class="nav__link" href="#how">Как это работает</a>
+        <a class="nav__link" href="#invite">Приглашение</a>
+      </nav>
+
+      <a class="button button--ghost header__auth" href="#invite">Войти</a>
+    </div>
+  </header>
+
+  <main class="page__content" id="top">
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__content reveal">
+          <p class="hero__label">Сервис для команд на ранней стадии</p>
+          <h1 class="hero__title">Найдите сооснователя, который усилит ваш стартап</h1>
+          <p class="hero__text">
+            CoFound помогает быстро подобрать партнёра по роли, опыту и формату работы:
+            от идеи до масштабирования.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#catalog">Найти партнёра</a>
+            <a class="button button--ghost" href="#invite">Разместить анкету</a>
+          </div>
+          <ul class="metrics hero__metrics">
+            <li class="metrics__item">
+              <span class="metrics__value">8 200+</span>
+              <span class="metrics__label">анкет</span>
+            </li>
+            <li class="metrics__item">
+              <span class="metrics__value">63%</span>
+              <span class="metrics__label">совпадений по навыкам</span>
+            </li>
+            <li class="metrics__item">
+              <span class="metrics__value">14 дней</span>
+              <span class="metrics__label">в среднем до первого контакта</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="hero__panel reveal">
+          <h2 class="hero__panel-title">Быстрый подбор</h2>
+          <form class="finder" id="finderForm">
+            <label class="finder__field">
+              <span class="finder__label">Ключевые навыки</span>
+              <input class="finder__input" id="searchInput" type="text" placeholder="Например: fintech, growth, backend">
+            </label>
+
+            <div class="finder__group">
+              <label class="finder__field">
+                <span class="finder__label">Роль</span>
+                <select class="finder__select" id="roleSelect">
+                  <option value="">Любая</option>
+                  <option value="cto">CTO</option>
+                  <option value="cpo">CPO</option>
+                  <option value="cmo">CMO</option>
+                  <option value="ceo">CEO</option>
+                </select>
+              </label>
+
+              <label class="finder__field">
+                <span class="finder__label">Стадия</span>
+                <select class="finder__select" id="stageSelect">
+                  <option value="">Любая</option>
+                  <option value="idea">Идея</option>
+                  <option value="mvp">MVP</option>
+                  <option value="growth">Рост</option>
+                </select>
+              </label>
+
+              <label class="finder__field">
+                <span class="finder__label">Формат</span>
+                <select class="finder__select" id="formatSelect">
+                  <option value="">Любой</option>
+                  <option value="remote">Удалённо</option>
+                  <option value="hybrid">Гибрид</option>
+                  <option value="office">Офис</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="finder__actions">
+              <button class="button button--primary finder__submit" type="submit">Применить</button>
+              <button class="button button--ghost finder__reset" type="button" id="resetFilters">Сбросить</button>
+            </div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section class="partners" id="catalog">
+      <div class="container">
+        <div class="partners__head reveal">
+          <h2 class="partners__title">Анкеты партнёров</h2>
+          <p class="partners__counter" id="resultCounter"></p>
+        </div>
+
+        <div class="partners__grid" id="partnerGrid">
+          <article class="partner-card reveal" data-role="cto" data-stage="mvp" data-format="remote" data-keywords="saas fintech backend architecture teamlead">
+            <header class="partner-card__header">
+              <div class="partner-card__avatar">АК</div>
+              <div class="partner-card__meta">
+                <h3 class="partner-card__name">Алексей К.</h3>
+                <p class="partner-card__role">CTO • 7 лет в B2B SaaS</p>
+              </div>
+            </header>
+            <p class="partner-card__about">Строит MVP и масштабируемую архитектуру, закрывает backend и DevOps.</p>
+            <ul class="partner-card__tags">
+              <li class="partner-card__tag">Node.js</li>
+              <li class="partner-card__tag">AWS</li>
+              <li class="partner-card__tag">Fintech</li>
+            </ul>
+            <footer class="partner-card__footer">
+              <span class="partner-card__badge partner-card__badge--mvp">MVP</span>
+              <span class="partner-card__badge">Удалённо</span>
+            </footer>
+          </article>
+
+          <article class="partner-card reveal" data-role="cpo" data-stage="idea" data-format="hybrid" data-keywords="product edtech ux research jobs to be done">
+            <header class="partner-card__header">
+              <div class="partner-card__avatar">МС</div>
+              <div class="partner-card__meta">
+                <h3 class="partner-card__name">Мария С.</h3>
+                <p class="partner-card__role">CPO • EdTech и UX Research</p>
+              </div>
+            </header>
+            <p class="partner-card__about">Помогает пройти путь от идеи до первого платящего клиента через продуктовые гипотезы.</p>
+            <ul class="partner-card__tags">
+              <li class="partner-card__tag">JTBD</li>
+              <li class="partner-card__tag">UX</li>
+              <li class="partner-card__tag">EdTech</li>
+            </ul>
+            <footer class="partner-card__footer">
+              <span class="partner-card__badge partner-card__badge--idea">Идея</span>
+              <span class="partner-card__badge">Гибрид</span>
+            </footer>
+          </article>
+
+          <article class="partner-card reveal" data-role="cmo" data-stage="growth" data-format="remote" data-keywords="growth b2c ads analytics retention">
+            <header class="partner-card__header">
+              <div class="partner-card__avatar">ИЛ</div>
+              <div class="partner-card__meta">
+                <h3 class="partner-card__name">Игорь Л.</h3>
+                <p class="partner-card__role">CMO • Growth-маркетинг</p>
+              </div>
+            </header>
+            <p class="partner-card__about">Запускает каналы роста, строит unit-экономику и систему удержания пользователей.</p>
+            <ul class="partner-card__tags">
+              <li class="partner-card__tag">Meta Ads</li>
+              <li class="partner-card__tag">Cohorts</li>
+              <li class="partner-card__tag">B2C</li>
+            </ul>
+            <footer class="partner-card__footer">
+              <span class="partner-card__badge partner-card__badge--growth">Рост</span>
+              <span class="partner-card__badge">Удалённо</span>
+            </footer>
+          </article>
+
+          <article class="partner-card reveal" data-role="ceo" data-stage="mvp" data-format="office" data-keywords="sales b2b enterprise strategy negotiation">
+            <header class="partner-card__header">
+              <div class="partner-card__avatar">ДП</div>
+              <div class="partner-card__meta">
+                <h3 class="partner-card__name">Даниил П.</h3>
+                <p class="partner-card__role">CEO • B2B продажи</p>
+              </div>
+            </header>
+            <p class="partner-card__about">Упаковывает продукт в ценность, ведёт переговоры с первыми корпоративными клиентами.</p>
+            <ul class="partner-card__tags">
+              <li class="partner-card__tag">Enterprise</li>
+              <li class="partner-card__tag">B2B Sales</li>
+              <li class="partner-card__tag">Go-to-market</li>
+            </ul>
+            <footer class="partner-card__footer">
+              <span class="partner-card__badge partner-card__badge--mvp">MVP</span>
+              <span class="partner-card__badge">Офис</span>
+            </footer>
+          </article>
+
+          <article class="partner-card reveal" data-role="cto" data-stage="growth" data-format="hybrid" data-keywords="ai ml nlp data platform">
+            <header class="partner-card__header">
+              <div class="partner-card__avatar">ЕР</div>
+              <div class="partner-card__meta">
+                <h3 class="partner-card__name">Екатерина Р.</h3>
+                <p class="partner-card__role">CTO • AI/ML и Data</p>
+              </div>
+            </header>
+            <p class="partner-card__about">Проектирует AI-фичи и data-пайплайны для продуктов на стадии активного роста.</p>
+            <ul class="partner-card__tags">
+              <li class="partner-card__tag">Python</li>
+              <li class="partner-card__tag">ML</li>
+              <li class="partner-card__tag">NLP</li>
+            </ul>
+            <footer class="partner-card__footer">
+              <span class="partner-card__badge partner-card__badge--growth">Рост</span>
+              <span class="partner-card__badge">Гибрид</span>
+            </footer>
+          </article>
+
+          <article class="partner-card reveal" data-role="cpo" data-stage="mvp" data-format="remote" data-keywords="healthtech mobile product analytics hypothesis">
+            <header class="partner-card__header">
+              <div class="partner-card__avatar">ОТ</div>
+              <div class="partner-card__meta">
+                <h3 class="partner-card__name">Олег Т.</h3>
+                <p class="partner-card__role">CPO • Mobile HealthTech</p>
+              </div>
+            </header>
+            <p class="partner-card__about">Настраивает продуктовую аналитику и воронки активации для мобильных приложений.</p>
+            <ul class="partner-card__tags">
+              <li class="partner-card__tag">Amplitude</li>
+              <li class="partner-card__tag">Funnel</li>
+              <li class="partner-card__tag">HealthTech</li>
+            </ul>
+            <footer class="partner-card__footer">
+              <span class="partner-card__badge partner-card__badge--mvp">MVP</span>
+              <span class="partner-card__badge">Удалённо</span>
+            </footer>
+          </article>
+        </div>
+
+        <p class="partners__empty" id="emptyState" hidden>По вашему запросу никого не найдено. Попробуйте изменить фильтры.</p>
+      </div>
+    </section>
+
+    <section class="flow" id="how">
+      <div class="container">
+        <h2 class="flow__title reveal">Как это работает</h2>
+        <div class="flow__list">
+          <article class="flow-step reveal">
+            <span class="flow-step__index">01</span>
+            <h3 class="flow-step__title">Опишите идею</h3>
+            <p class="flow-step__text">Укажите сферу, стадию стартапа и задачи, которые должен закрыть сооснователь.</p>
+          </article>
+          <article class="flow-step reveal">
+            <span class="flow-step__index">02</span>
+            <h3 class="flow-step__title">Получите матчи</h3>
+            <p class="flow-step__text">Алгоритм ранжирует анкеты по релевантности навыков, опыту и готовности к риску.</p>
+          </article>
+          <article class="flow-step reveal">
+            <span class="flow-step__index">03</span>
+            <h3 class="flow-step__title">Соберите команду</h3>
+            <p class="flow-step__text">Созвонитесь с подходящими кандидатами и запустите пилот уже в течение недели.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="invite">
+      <div class="container cta__inner reveal">
+        <div class="cta__content">
+          <h2 class="cta__title">Получите ранний доступ к закрытому комьюнити фаундеров</h2>
+          <p class="cta__text">Оставьте email и получите подборку релевантных партнёров в течение 24 часов.</p>
+        </div>
+        <form class="cta__form" id="waitlistForm">
+          <label class="cta__field">
+            <span class="cta__label">Email</span>
+            <input class="cta__input" id="emailInput" type="email" placeholder="you@startup.com" required>
+          </label>
+          <button class="button button--primary cta__button" type="submit">Получить приглашение</button>
+          <p class="cta__message" id="ctaMessage" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">© 2026 CoFound. Платформа поиска партнёров для стартапов.</p>
+      <div class="footer__links">
+        <a class="footer__link" href="#top">Наверх</a>
+        <a class="footer__link" href="#catalog">Каталог</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
